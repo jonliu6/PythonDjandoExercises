@@ -1,0 +1,37 @@
+{% extends 'meetups/base/base.html' %}
+{% load static %}
+
+{% block title %}{{ meetup.title }}{% endblock %}
+{% block header %}{{ meetup.title }}{% endblock %}
+{% block content %}
+    <p>Location: {{ meetup.location.name }}</p>
+    <p>Description: {{ meetup.description }}</p>
+    <article>
+        <img src="{{ meetup.image.url }}" alt="{{ meetup.title }}"/>
+        <section id="location">
+            <h2>Location</h2>
+            <address>The meetup will be held at {{ meetup.location.name }} ({{ meetup.location.address }})</address>
+        </section>
+
+        <section id="description">
+            <h2>Description</h2>
+            <p>{{ meetup.description }}</p>
+            <footer>
+                <p>Need more details? please contact , <a href="mailto:{{ meetup.organizer_email }}">{{ meetup.organizer_email }}</a></p>
+            </footer>
+        </section>
+
+        <section id="registration">
+            <h2>Register for this Meetup</h2>
+            <form method="POST" action="{% url 'meetup-details' meetup.slug %}">
+                {% csrf_token %}
+                <ul>
+                {{ registration_form.as_p }}
+                </ul>
+                <div id="registration-actions">
+                    <button type="submit">Register</button>
+                </div>
+            </form>
+        </section>
+    </article>
+{% endblock %}

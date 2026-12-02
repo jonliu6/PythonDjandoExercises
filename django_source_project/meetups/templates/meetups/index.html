@@ -1,0 +1,15 @@
+{% extends 'meetups/base/base.html' %}
+{% load static %}
+{% block title %}All Meetups{% endblock %}
+{% block header %}This is the header for all meetups{% endblock %}
+{% block content %}
+        {# if show_meetups #}
+            <ul>
+                {% for meetup in meetups %}
+                    {% include 'meetups/includes/meetup-item.html' with title=meetup.title image=meetup.image.url location=meetup.location slug=meetup.slug %}
+                {% endfor %}
+            </ul>
+        {# else #}
+            <!-- <p>No meetups available.</p> -->
+        {# endif #}
+{% endblock %}
